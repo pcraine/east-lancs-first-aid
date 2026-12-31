@@ -1,0 +1,66 @@
+name: Fault report
+description: Report a fault — something broken, crashing or not working
+title: "[Fault]: "
+labels: ["fault"]
+projects: ["pcraine/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing East Lancs First Aid. Please do not include personal or patient information.
+  - type: dropdown
+    id: type
+    attributes:
+      label: What type of fault is it?
+      options:
+        - Crash or freeze
+        - Install or update problem
+        - Login or admin problem
+        - Content wrong or missing
+        - Other fault
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+  - type: dropdown
+    id: blocking
+    attributes:
+      label: Does it stop you using the app?
+      options:
+        - Yes, completely
+        - Partly
+        - No
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and operating system
+      placeholder: e.g. Samsung Galaxy A54, Android 14 / iPhone 13, iOS 17
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or extra information
+      description: You can drag screenshots here. Remove any personal information first.
